@@ -28,5 +28,11 @@
     "previous": null,
     "seen": "2026-12-25",
     "link": "https://github.com/ip7z/7zip/releases/tag/26.06"
+  },
+  "PowerShell": {
+    "version": "7.7.1",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1"
   }
 }
