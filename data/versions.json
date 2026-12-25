@@ -1,1 +1,32 @@
-{}
+{
+  "Google Chrome": {
+    "version": "160.0.8195.45",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://chromereleases.googleblog.com/"
+  },
+  "Mozilla Firefox": {
+    "version": "162.0.2",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://www.mozilla.org/firefox/162.0.2/releasenotes/"
+  },
+  "Visual Studio Code": {
+    "version": "1.151.1",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://github.com/microsoft/vscode/releases/tag/1.151.1"
+  },
+  "Notepad++": {
+    "version": "8.9.9.1",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1"
+  },
+  "7-Zip": {
+    "version": "26.06",
+    "previous": null,
+    "seen": "2026-12-25",
+    "link": "https://github.com/ip7z/7zip/releases/tag/26.06"
+  }
+}
