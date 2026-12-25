@@ -46,7 +46,21 @@ def from_github(app):
     return data["tag_name"].removeprefix("v"), data["html_url"]
 
 
-SOURCES = {"chrome": from_chrome, "firefox": from_firefox, "github": from_github}
+def from_jetbrains(app):
+    code = app["code"]   # JetBrains product code, for example RD for Rider
+    data = get_json(
+        f"https://data.services.jetbrains.com/products/releases?code={code}&latest=true&type=release"
+    )
+    release = data[code][0]
+    return release["version"], release.get("notesLink") or "https://www.jetbrains.com/"
+
+
+SOURCES = {
+    "chrome": from_chrome,
+    "firefox": from_firefox,
+    "github": from_github,
+    "jetbrains": from_jetbrains,
+}
 
 
 def check(apps, old):

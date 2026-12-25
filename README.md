@@ -27,4 +27,8 @@ If the app publishes releases on GitHub, add a line to `apps.json`:
 
     { "name": "PowerShell", "source": "github", "repo": "PowerShell/PowerShell" }
 
+For a JetBrains app, use its product code (`RD` is Rider):
+
+    { "name": "JetBrains Rider", "source": "jetbrains", "code": "RD" }
+
 For anything else, add a small function in `check_versions.py` and list it in `SOURCES`.
