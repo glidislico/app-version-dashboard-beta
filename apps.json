@@ -3,5 +3,6 @@
   { "name": "Mozilla Firefox", "source": "firefox" },
   { "name": "Visual Studio Code", "source": "github", "repo": "microsoft/vscode" },
   { "name": "Notepad++", "source": "github", "repo": "notepad-plus-plus/notepad-plus-plus" },
-  { "name": "7-Zip", "source": "github", "repo": "ip7z/7zip" }
+  { "name": "7-Zip", "source": "github", "repo": "ip7z/7zip" },
+  { "name": "PowerShell", "source": "github", "repo": "PowerShell/PowerShell" }
 ]
