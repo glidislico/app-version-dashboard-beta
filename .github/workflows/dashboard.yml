@@ -1,0 +1,52 @@
+name: App version dashboard
+
+on:
+  workflow_dispatch:          # manual "Run workflow" button
+  push:
+    branches: [main]          # run after every change
+  schedule:
+    - cron: "17 6 * * *"      # every day at 06:17 UTC
+
+permissions:
+  contents: write             # save the new versions in the repository
+  pages: write                # publish the dashboard
+  id-token: write             # required by GitHub Pages
+
+concurrency:
+  group: dashboard            # never run two at the same time
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+
+      - name: Check versions and build the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 check_versions.py
+
+      - name: Save changes
+        run: |
+          git add data/versions.json
+          if git diff --cached --quiet; then
+            echo "No new versions."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update app versions"
+          git push
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish the page
+        id: deploy
+        uses: actions/deploy-pages@v5

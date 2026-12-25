@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App versions</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#c6cde0,#343c57);--soft:light-dark(#4d5468,#a9b2cb);--link:light-dark(#1240e0,#9db2ff);--bad:light-dark(#b3200f,#ff8f7d)}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;background:light-dark(#fff,#0a0d18);color:light-dark(#0b0d14,#eef1fa)}
+header{background:#1240e0;color:#fff}header div,main{max-width:960px;margin:auto;padding:28px 20px}
+h1{margin:0;font-size:38px;line-height:1.1}header p{margin:8px 0 0}
+main{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--soft);font-size:15px}td:nth-child(2){font-size:20px;font-weight:600}
+a{color:var(--link)}.bad{color:var(--bad);font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div><h1>Latest app versions</h1><p>Last checked {{UPDATED}}</p></div></header>
+<main><table>
+<thead><tr><th>App</th><th>Latest version</th><th>Previous</th><th>First seen</th></tr></thead>
+<tbody>
+{{ROWS}}</tbody>
+</table></main>
+</body>
+</html>

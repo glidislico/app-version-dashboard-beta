@@ -1,0 +1,7 @@
+[
+  { "name": "Google Chrome", "source": "chrome" },
+  { "name": "Mozilla Firefox", "source": "firefox" },
+  { "name": "Visual Studio Code", "source": "github", "repo": "microsoft/vscode" },
+  { "name": "Notepad++", "source": "github", "repo": "notepad-plus-plus/notepad-plus-plus" },
+  { "name": "7-Zip", "source": "github", "repo": "ip7z/7zip" }
+]
