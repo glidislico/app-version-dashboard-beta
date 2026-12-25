@@ -2,10 +2,16 @@ name: App version dashboard
 
 on:
   workflow_dispatch:          # manual "Run workflow" button
+    inputs:
+      test_email:
+        description: Send a test email even if nothing changed
+        type: boolean
+        default: false
   push:
     branches: [main]          # run after every change
   schedule:
-    - cron: "17 6 * * *"      # every day at 06:17 UTC
+    - cron: "0 10 * * *"      # every day at 10:00, Paris time
+      timezone: "Europe/Paris"
 
 permissions:
   contents: write             # save the new versions in the repository
@@ -50,3 +56,13 @@ jobs:
       - name: Publish the page
         id: deploy
         uses: actions/deploy-pages@v5
+
+      - name: Email new versions
+        # Runs even if publishing failed, so a new version is never missed.
+        if: ${{ !cancelled() && hashFiles('changes.json') != '' }}
+        env:
+          MAIL_ADDRESS: ${{ secrets.MAIL_ADDRESS }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          TEST_EMAIL: ${{ inputs.test_email }}
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: python3 send_email.py

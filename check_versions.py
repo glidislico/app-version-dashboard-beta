@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "versions.json"   # what we knew last time
 SITE = ROOT / "_site"                    # the web page we build
+CHANGES = ROOT / "changes.json"          # new versions, for send_email.py
 
 
 def get_json(url):
@@ -118,6 +119,13 @@ def main():
     data, failed = check(apps, old)
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    # Apps that were only just added have no old version, so they are not news.
+    changes = [
+        {"name": name, **item}
+        for name, item in data.items()
+        if name in old and item["version"] != old[name]["version"]
+    ]
+    CHANGES.write_text(json.dumps(changes, indent=2) + "\n", encoding="utf-8")
     build_page(apps, data, failed)
     print("Dashboard written to _site/index.html")
     # One broken source is only a warning. If every source fails, stop the workflow.
