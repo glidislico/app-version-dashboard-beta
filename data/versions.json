@@ -24,10 +24,10 @@
     "link": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1"
   },
   "7-Zip": {
-    "version": "26.06",
-    "previous": null,
-    "seen": "2026-12-25",
-    "link": "https://github.com/ip7z/7zip/releases/tag/26.06"
+    "version": "26.07",
+    "previous": "26.06",
+    "seen": "2026-12-30",
+    "link": "https://github.com/ip7z/7zip/releases/tag/26.07"
   },
   "PowerShell": {
     "version": "7.7.1",
